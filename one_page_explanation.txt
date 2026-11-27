@@ -1,0 +1,16 @@
+FINETRAY — EXPENSE AI (1-PAGE EXPLANATION)
+
+Purpose
+This small Python prototype demonstrates three finance features: categorizing transaction messages, identifying recurring payments, and producing simple spending insights.
+
+1. Expense Categorization
+The function categorize_expense() converts the message to lowercase and checks it against a small dictionary of merchant and keyword patterns. For example, “Swiggy” maps to Food, “Netflix” maps to Entertainment, “Uber” maps to Travel, and “Airtel” maps to Bills. If no keyword matches, the transaction is labeled Other. This is a transparent rule-based baseline; it does not require model training or an external API.
+
+2. Subscription Detection
+The program groups transactions by a recognized merchant (such as Netflix, Spotify, Gym, Rent, or Airtel), sorts each group by date, and checks whether it has at least two transactions with payment gaps mostly in the 20–40 day range. Matching merchants are reported as recurring. The estimated monthly amount is the average transaction amount for that merchant. The next payment date is predicted by adding one calendar month to the latest payment date.
+
+3. Smart Insights
+The program compares current-month Food spending with the previous month and reports the percentage change when comparison data exists. It also totals the average amounts of detected recurring payments to estimate monthly recurring cost. Finally, it flags recurring merchants whose latest payment is more than 45 days old for review.
+
+Limitations
+This is a small rule-based demo, not a trained ML model. Merchant spelling variations, unfamiliar merchants, irregular billing cycles, refunds, and multiple subscriptions from one merchant may need better handling. Transaction history alone cannot prove a subscription is unused; the program therefore says “possibly inactive / check” rather than claiming it is unused. In a production version, rules could be supplemented with TF-IDF or a classifier trained on labeled transactions, and the user could confirm or correct categories.
